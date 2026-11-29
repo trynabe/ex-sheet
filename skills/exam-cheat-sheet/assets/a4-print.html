@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<title>ชีตสรุปสอบ</title>
+<style>
+  @page { size: A4 portrait; margin: 7mm 8mm; }
+  * { box-sizing: border-box; }
+  :root {
+    --text: #17212d;
+    --navy: #123455;
+    --accent: #0d5e67;
+    --border: #bccad7;
+    --tint: #edf3f8;
+    --code: #f2f5f8;
+    --check: #e7f3f2;
+    --body-font: "IBM Plex Sans Thai Looped", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
+    --mono-font: Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { margin: 0; color: var(--text); font: 9.25pt/1.27 var(--body-font); }
+  .sheet + .sheet { break-before: page; }
+  .layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5mm; align-items: start; }
+  .stack { display: grid; gap: 2mm; min-width: 0; }
+  .wide { grid-column: 1 / -1; }
+  .card { border: .65pt solid var(--border); border-radius: 2mm; min-width: 0; break-inside: avoid; }
+  .card-title {
+    margin: 0; padding: 1.2mm 2.1mm; border-radius: 1.8mm 1.8mm 0 0;
+    color: var(--navy); background: var(--tint); font-size: 11.4pt; line-height: 1.19;
+  }
+  .topic-number { margin-right: 1.55mm; padding-right: 1.55mm; border-right: .6pt solid var(--border); }
+  .content { padding: 1.25mm 2.1mm; }
+  h3 { margin: 1mm 0 .45mm; color: var(--accent); font-size: 9.3pt; }
+  p { margin: .65mm 0 0; }
+  p:first-child { margin-top: 0; }
+  b, strong { font-weight: 700; }
+  .small, figcaption { font-size: 8.35pt; }
+  code, pre { font-family: var(--mono-font); font-variant-ligatures: none; }
+  code { font-size: .91em; color: var(--navy); }
+  pre {
+    margin: .65mm 0 0; padding: .8mm 1.2mm; border-left: .65pt solid var(--border);
+    background: var(--code); color: var(--text); font-size: 8.25pt; line-height: 1.19;
+    white-space: pre; tab-size: 2;
+  }
+  table { width: 100%; margin-top: .65mm; border-collapse: collapse; font-size: 8.75pt; }
+  th, td { padding: .6mm .8mm; border-bottom: .5pt solid var(--border); text-align: left; vertical-align: top; }
+  th { color: var(--navy); background: var(--tint); }
+  figure { margin: .65mm 0 0; break-inside: avoid; }
+  figure img, figure svg { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: .4mm; color: var(--navy); }
+  .callout { padding: .85mm 1.1mm; background: var(--tint); border-left: .65pt solid var(--border); }
+  .check { background: var(--check); }
+  @media screen {
+    body { max-width: 210mm; margin: auto; padding: 7mm 8mm; }
+    .sheet + .sheet { margin-top: 8mm; }
+  }
+</style>
+<body>
+<!-- Replace the example content before exporting. Add .wide to a card that needs both columns. -->
+<section class="sheet" aria-label="หน้าหนึ่ง">
+  <div class="layout">
+    <div class="stack">
+      <section class="card">
+        <h2 class="card-title"><span class="topic-number">01</span>ชื่อ Lab หรือบท</h2>
+        <div class="content">
+          <p><strong>จุดเริ่ม</strong> ระบุเครื่องมือ โหมด หรือหน้าจอที่ใช้</p>
+          <pre>วางคำสั่งที่ใช้จริง</pre>
+          <p class="callout check small"><strong>ตรวจผล</strong> ระบุข้อความหรือสถานะที่ควรเห็น</p>
+        </div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="card">
+        <h2 class="card-title"><span class="topic-number">02</span>สูตรหรือหลักการ</h2>
+        <div class="content">
+          <table>
+            <thead><tr><th scope="col">กรณี</th><th scope="col">เงื่อนไขและวิธีทำ</th></tr></thead>
+            <tbody><tr><td>ตัวอย่าง</td><td>แทนค่าหรือเลือกวิธีตามโจทย์</td></tr></tbody>
+          </table>
+          <p class="small"><strong>เช็กคำตอบ</strong> ตรวจหน่วยหรือเงื่อนไขที่สำคัญ</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+<section class="sheet" aria-label="หน้าสอง">
+  <div class="layout">
+    <section class="card wide">
+      <h2 class="card-title"><span class="topic-number">03</span>หัวข้อที่ต้องใช้พื้นที่กว้าง</h2>
+      <div class="content">
+        <!-- Insert source images with alt text and a short caption when useful. -->
+        <p>ใช้บล็อกนี้กับภาพที่มีป้ายกำกับหรือกับตารางที่ต้องอ่านทั้งความกว้าง</p>
+      </div>
+    </section>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 152" role="img" aria-labelledby="title desc">
+<title id="title">First two instructions in an ideal five-stage pipeline</title>
+<desc id="desc">Instruction 1 runs IF to WB in cycles one through five. Instruction 2 runs the same stages offset by one cycle</desc>
+<rect width="840" height="152" rx="12" fill="#f5f8fb"/>
+<g font-family="Arial, sans-serif" fill="#123455" text-anchor="middle">
+  <g font-size="17" font-weight="700">
+    <text x="60" y="35">Cycle</text><text x="190" y="35">1</text><text x="302" y="35">2</text><text x="414" y="35">3</text><text x="526" y="35">4</text><text x="638" y="35">5</text><text x="750" y="35">6</text>
+    <text x="60" y="77">I1</text><text x="60" y="118">I2</text>
+  </g>
+  <g stroke="#8fa8bd" stroke-width="1">
+    <path fill="#e1ecf5" d="M134 51h112v31H134z M246 92h112v31H246z"/>
+    <path fill="#dcefed" d="M246 51h112v31H246z M358 92h112v31H358z"/>
+    <path fill="#f1e8d8" d="M358 51h112v31H358z M470 92h112v31H470z"/>
+    <path fill="#e1ecf5" d="M470 51h112v31H470z M582 92h112v31H582z"/>
+    <path fill="#dcefed" d="M582 51h112v31H582z M694 92h112v31H694z"/>
+  </g>
+  <g font-size="18">
+    <text y="73"><tspan x="190">IF</tspan><tspan x="302">ID</tspan><tspan x="414">EX</tspan><tspan x="526">MEM</tspan><tspan x="638">WB</tspan></text>
+    <text y="114"><tspan x="302">IF</tspan><tspan x="414">ID</tspan><tspan x="526">EX</tspan><tspan x="638">MEM</tspan><tspan x="750">WB</tspan></text>
+  </g>
+</g>
+</svg>

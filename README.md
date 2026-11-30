@@ -1,27 +1,27 @@
 # Exam Cheat Sheet
 
-**สกิลสำหรับ Codex ที่ช่วยจัดชีตสรุปสอบจากเอกสารของผู้เรียน** เหมาะกับงานที่ต้องเปิดหาไว เช่น แล็บที่มีคำสั่ง วิชาคำนวณที่มีสูตร หรือวิชาทฤษฎีที่ต้องเทียบเงื่อนไข
+**An agent skill for Codex that creates exam cheat sheets from your own course materials.** It is designed for quick lookups, whether you need lab commands, formulas for calculation-heavy courses, or a side-by-side comparison of conditions in a theory course.
 
-ค่าเริ่มต้นคือ **A4 แนวตั้ง 2 หน้า พิมพ์หน้า–หลังหนึ่งแผ่น** โดยใช้หัวข้อเป็นกล่องสำหรับค้นหา วางรูปใกล้กับสูตรหรือคำสั่งที่เกี่ยวข้อง และตรวจหน้าพิมพ์จริงก่อนส่ง ผู้ใช้ระบุขนาด จำนวนหน้า ภาษา และรูปแบบไฟล์ใหม่ได้ในแต่ละครั้ง
+The default is **two portrait A4 pages printed double-sided on a single sheet**. Topics are grouped into boxes for quick reference, figures sit next to the relevant formulas or commands, and the print layout is checked before delivery. You can specify a different paper size, page count, language, or file format for each request.
 
-[ดู PDF ตัวอย่างสองหน้า](examples/demo-sheet.pdf) · [เปิดโน้ตที่ใช้ทดลอง](examples/demo-notes.md) · [อ่านวิธีสร้างสกิลของตัวเอง](docs/first-skill.th.md)
+[View the two-page sample PDF](examples/demo-sheet.pdf) · [Open the sample source notes](examples/demo-notes.md) · [Learn how to build your own skill](docs/first-skill.th.md)
 
-![หน้าตัวอย่างชีต Cache และ Pipeline ที่จัดตามแม่แบบ A4](examples/preview.png)
+![Sample A4 cheat sheet for Cache and Pipeline](examples/preview.png)
 
-## 1. เข้าใจว่า Skill ทำงานยังไง
+## 1. How the Skill Works
 
-Skill คือโฟลเดอร์ที่มี `SKILL.md` เป็นคู่มือให้ Codex ทำงานแบบเดิมซ้ำได้ ภายในไฟล์มี `name` สำหรับเรียกใช้ และ `description` สำหรับบอกว่างานแบบไหนเหมาะกับสกิล ส่วนเนื้อหาด้านล่างกำหนดวิธีหาแหล่งข้อมูล ตัดสินใจเลือกเนื้อหา จัดหน้า และตรวจผลก่อนส่ง [OpenAI Build skills](https://learn.chatgpt.com/docs/build-skills) · [Agent Skills Specification](https://agentskills.io/specification)
+A skill is a folder with a `SKILL.md` file that gives Codex a repeatable workflow. Its `name` is how you invoke the skill, and its `description` tells Codex which tasks the skill is suited for. The rest of the file explains how to find sources, select content, lay out the sheet, and check the result before delivery. [OpenAI guide to building skills](https://learn.chatgpt.com/docs/build-skills) · [Agent Skills Specification](https://agentskills.io/specification)
 
-## 2. ติดตั้งใน Codex
+## 2. Install in Codex
 
-**แบบใช้ได้กับทุกโปรเจกต์บน Windows**
+**For all projects on Windows**
 
-1. ที่หน้า repo กด **Code → Download ZIP** แล้วแตกไฟล์ หรือใช้ `git clone https://github.com/trynabe/exam-cheat-sheet.git` ถ้ามี Git แล้ว
-2. เปิดโฟลเดอร์ที่แตกไฟล์ แล้วหา `skills/exam-cheat-sheet` คัดลอกโฟลเดอร์ `exam-cheat-sheet` ตัวนี้ทั้งโฟลเดอร์ เพื่อให้แม่แบบและไฟล์อ้างอิงติดไปด้วย
-3. เปิด `%USERPROFILE%\.agents\skills` ใน File Explorer แล้ววางโฟลเดอร์ลงไป หากพาธยังไม่มี ให้สร้าง `.agents` และ `skills` ไว้ใต้โฟลเดอร์ผู้ใช้ก่อน
-4. ใน Codex เปิดแชตใหม่ พิมพ์ `$exam-cheat-sheet` หรือพิมพ์ `$` แล้วเลือกชื่อสกิล
+1. On GitHub, select **Code → Download ZIP** and extract the archive. If Git is installed, you can also run `git clone https://github.com/trynabe/ex-sheet.git`.
+2. Open the extracted or cloned repository and find `skills/exam-cheat-sheet`. Copy the entire `exam-cheat-sheet` folder so that the template and reference files are included.
+3. In File Explorer, open `%USERPROFILE%\.agents\skills` and paste the folder there. If the path is missing, create `.agents` and then `skills` inside your user folder.
+4. Start a new chat in Codex and type `$exam-cheat-sheet`, or type `$` and select the skill.
 
-หลังติดตั้งควรเห็นโครงนี้ใต้โฟลเดอร์ผู้ใช้ ตามตำแหน่งส่วนตัวที่ระบุใน [คู่มือ OpenAI](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+After installation, this is what the folder layout should look like under your user folder. [OpenAI guide to local skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 ```text
 .agents/skills/
@@ -31,51 +31,51 @@ Skill คือโฟลเดอร์ที่มี `SKILL.md` เป็น�
     └── references/print-checks.md
 ```
 
-**แบบใช้เฉพาะโปรเจกต์** วางโฟลเดอร์เดียวกันใน `.agents/skills/` ภายในโปรเจกต์ แล้วเปิดโปรเจกต์นั้นใน Codex หากติดตั้งสกิลชื่อเดียวกันไว้แล้ว ควรเลือกใช้สำเนาเดียวเพื่อให้รู้ชัดว่ากำลังแก้ไฟล์ชุดไหน [คู่มือ OpenAI](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+**For a single project** — Put the same folder in the project's `.agents/skills/` directory, then open that project in Codex. If you already installed a copy with the same name, use one copy so you know which files you are editing. [OpenAI guide to local skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
-## 3. ลองใช้ครั้งแรก
+## 3. Try It for the First Time
 
-เปิด repo นี้เป็นโฟลเดอร์ทำงานใน Codex แล้วส่งข้อความนี้
-
-```text
-$exam-cheat-sheet ทำชีต Cache และ Pipeline ภาษาไทย
-ใช้ examples/demo-notes.md และภาพที่ลิงก์ในไฟล์เป็นต้นฉบับ
-ขอ PDF A4 แนวตั้ง 2 หน้า สำหรับพิมพ์หน้า–หลัง 1 แผ่น
-ให้แต่ละหัวข้อมีสูตร ตัวอย่างแทนค่า และวิธีเช็กคำตอบ
-```
-
-PDF ตัวอย่างใน repo แสดงการจัดหน้าหนึ่งแบบ ผลลัพธ์จากแชตของคุณอาจจัดกล่องต่างกัน ให้เทียบที่ความถูกต้องของตัวเลข แหล่งที่มาของภาพ และจำนวนหน้าที่ขอ
-
-**ลองกับวิชาจริง**
+Open this repository as your workspace in Codex and send the following prompt.
 
 ```text
-$exam-cheat-sheet ทำชีต [ชื่อวิชา] เรื่อง [บทหรือแล็บ]
-อ่านจาก [ชื่อไฟล์หรือโฟลเดอร์] ใช้ภาพจากเอกสารที่เกี่ยวข้อง
-ขอ [PDF A4 สองหน้า / Markdown / รูปแบบอื่น]
-ให้เน้น [คำสั่งและผลที่ควรเห็น / สูตรกับตัวอย่างแทนค่า / ตารางเทียบเงื่อนไข]
+$exam-cheat-sheet Create a cheat sheet in Thai on Cache and Pipeline.
+Use examples/demo-notes.md and the figures linked in that file as sources.
+Produce a two-page portrait A4 PDF for double-sided printing on one sheet.
+Include formulas, worked substitutions, and a way to check the answer for each topic.
 ```
 
-| ประเภทงาน | สิ่งที่ควรอยู่ใกล้กัน |
+The sample PDF shows one possible layout. A sheet generated in your chat may arrange the boxes differently. Check the figures and calculations, verify the image sources, and confirm that the result has the requested page count.
+
+**Try it with your own course**
+
+```text
+$exam-cheat-sheet Create a cheat sheet for [course] on [chapter or lab].
+Use [file or folder name] as the source, including images from the relevant material.
+Produce [a two-page A4 PDF / Markdown / another format].
+Emphasize [commands and expected results / formulas with worked examples / tables comparing conditions].
+```
+
+| Type of material | What to keep together |
 | --- | --- |
-| แล็บปฏิบัติ | ผังหรือภาพหน้าจอ → จุดที่ใช้คำสั่ง → คำสั่งจริง → ผลที่ควรเห็น |
-| คำนวณ | เงื่อนไขเลือกสูตร → ความหมายของตัวแปร → แทนค่า → เช็กหน่วย |
-| ทฤษฎี | นิยาม → ตารางเทียบกรณี → ตัวอย่างที่อธิบายความต่าง |
+| Practical lab | Diagram or screenshot → where to enter the command → actual command → expected result |
+| Calculation | When to use the formula → what the variables mean → substitution → unit check |
+| Theory | Definition → comparison table → example showing the difference |
 
-## 4. รู้จักไฟล์ก่อนแก้
+## 4. What Each File Does
 
-| ไฟล์ | แก้เมื่อ |
+| File | Edit it when you want to |
 | --- | --- |
-| [`SKILL.md`](skills/exam-cheat-sheet/SKILL.md) | อยากเปลี่ยนวิธีคิดหรือวิธีทำงานที่ให้ทำซ้ำทุกครั้ง |
-| [`assets/a4-print.html`](skills/exam-cheat-sheet/assets/a4-print.html) | อยากเปลี่ยนสี ฟอนต์ ระยะขอบ หรือหน้าตากล่อง |
-| [`references/print-checks.md`](skills/exam-cheat-sheet/references/print-checks.md) | อยากปรับเกณฑ์ตรวจ PDF และวิธีแก้เมื่อเนื้อหาล้น |
-| [`examples/`](examples/) | มีโจทย์ทดสอบใหม่หรืออยากปรับตัวอย่างสาธิต |
-| [`docs/first-skill.th.md`](docs/first-skill.th.md) | อยากเรียนตั้งแต่เขียน `SKILL.md` จนถึงแก้ repo และ push ขึ้น GitHub |
+| [`SKILL.md`](skills/exam-cheat-sheet/SKILL.md) | Change the instructions or workflow the skill follows each time. |
+| [`assets/a4-print.html`](skills/exam-cheat-sheet/assets/a4-print.html) | Change the colors, fonts, margins, or appearance of the topic boxes. |
+| [`references/print-checks.md`](skills/exam-cheat-sheet/references/print-checks.md) | Change the PDF checks or the steps for handling overflow. |
+| [`examples/`](examples/) | Add a test case or update the demo. |
+| [`docs/first-skill.th.md`](docs/first-skill.th.md) | Learn how to write a `SKILL.md`, edit the repository, and push changes to GitHub. |
 
-## 5. เมื่อสกิลหรือหน้าพิมพ์ติดขัด
+## 5. Troubleshooting
 
-- **ค้นชื่อสกิลไม่เจอ** ตรวจว่า `SKILL.md` อยู่ใต้ `exam-cheat-sheet/` หนึ่งชั้น ชื่อตรงกันกับ `name` ในไฟล์ จากนั้นลองเปิดแชตใหม่ในโปรเจกต์ที่ถูกต้อง
-- **หาไฟล์ต้นฉบับไม่เจอ** เปิดโฟลเดอร์เรียนเป็น workspace หรือแนบไฟล์ในแชต ระบุชื่อวิชาและเลขบทให้แยกได้เมื่อมีหลายวิชาในโฟลเดอร์เดียวกัน
-- **PDF ล้นไปหน้าที่ 3** ให้รักษาหัวข้อที่ออกสอบก่อน ลดข้อความซ้ำ ย้ายตารางกว้างให้เต็มแถว แล้วเรนเดอร์ใหม่ ตรวจที่ความกว้างและขนาดตัวอักษรจริง
-- **พิมพ์ด้านหลังกลับหัว** เลือก A4 แนวตั้ง พิมพ์สองด้าน พลิกด้านยาว และขนาดจริง 100%
+- **The skill does not appear** — Check that `SKILL.md` is directly inside `exam-cheat-sheet/` and that the folder name matches the file's `name`. Then open a new chat in the project.
+- **The source files cannot be found** — Open the course folder as your workspace or attach the relevant files in the chat. If a folder contains material for several courses, specify the course and lesson number.
+- **The PDF spills onto a third page** — Keep the topics most likely to appear on the exam, condense repeated explanations, and let wide tables use the full page width. Render again and check the page at its actual size.
+- **The back side prints upside down** — Select portrait A4, print on both sides, flip on the long edge, and print at actual size (100%).
 
-อ่านขั้นตอนเปลี่ยนจากชีตตัวอย่างมาเป็นสกิลของคุณเองได้ใน [คู่มือเริ่มจากศูนย์](docs/first-skill.th.md)
+See how to turn the sample cheat sheet into a skill of your own in the [guide to building a skill from scratch](docs/first-skill.th.md).
